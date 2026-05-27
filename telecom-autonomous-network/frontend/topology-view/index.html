@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Topology View</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Autonomous Telecom Network</p>
+          <h1>Topology View</h1>
+        </div>
+        <div class="stats" aria-label="Topology statistics">
+          <span><strong id="node-count">0</strong> nodes</span>
+          <span><strong id="link-count">0</strong> links</span>
+          <span><strong id="kpi-count">0</strong> KPI nodes</span>
+          <button id="refresh-kpis" type="button">Refresh KPIs</button>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <aside class="panel">
+          <div class="panel-header">
+            <h2>Domains</h2>
+          </div>
+          <div id="domain-list" class="domain-list"></div>
+        </aside>
+
+        <section class="map-wrap" aria-label="Network topology map">
+          <svg id="topology-map" role="img" aria-labelledby="map-title">
+            <title id="map-title">Telecom network topology</title>
+          </svg>
+          <div id="details" class="details" aria-live="polite">
+            <h2>Select a node</h2>
+            <p>Node details will appear here.</p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

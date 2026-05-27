@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Live KPIs</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Autonomous Telecom Network</p>
+          <h1>Live KPIs</h1>
+        </div>
+        <div class="actions">
+          <span id="last-updated">Not loaded</span>
+          <button id="refresh" type="button">Refresh</button>
+        </div>
+      </header>
+
+      <section class="summary" aria-label="KPI summary">
+        <div>
+          <span class="label">Nodes</span>
+          <strong id="node-count">0</strong>
+        </div>
+        <div>
+          <span class="label">Warnings</span>
+          <strong id="warning-count">0</strong>
+        </div>
+        <div>
+          <span class="label">Critical</span>
+          <strong id="critical-count">0</strong>
+        </div>
+      </section>
+
+      <section id="kpi-grid" class="kpi-grid" aria-label="Live KPI cards"></section>
+      <section id="error" class="error" hidden></section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

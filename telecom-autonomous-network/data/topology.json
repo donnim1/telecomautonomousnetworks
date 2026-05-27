@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {"id": "RAN-01", "name": "gNodeB Milan 01", "type": "gNodeB", "domain": "RAN", "criticality": "medium"},
+    {"id": "RAN-02", "name": "gNodeB Milan 02", "type": "gNodeB", "domain": "RAN", "criticality": "medium"},
+    {"id": "T-01", "name": "Transport Router Milan Edge", "type": "router", "domain": "Transport", "criticality": "high"},
+    {"id": "T-02", "name": "Transport Router Core", "type": "router", "domain": "Transport", "criticality": "high"},
+    {"id": "UPF-01", "name": "User Plane Function Edge", "type": "UPF", "domain": "5G Core", "criticality": "high"},
+    {"id": "AMF-01", "name": "Access and Mobility Function", "type": "AMF", "domain": "5G Core", "criticality": "high"},
+    {"id": "K8S-EDGE-01", "name": "Edge Kubernetes Cluster", "type": "kubernetes", "domain": "Cloud/NFV", "criticality": "high"}
+  ],
+  "links": [
+    {"source": "RAN-01", "target": "T-01", "type": "fronthaul"},
+    {"source": "RAN-02", "target": "T-01", "type": "fronthaul"},
+    {"source": "T-01", "target": "T-02", "type": "backhaul"},
+    {"source": "T-02", "target": "UPF-01", "type": "core"},
+    {"source": "UPF-01", "target": "K8S-EDGE-01", "type": "cloud"},
+    {"source": "AMF-01", "target": "K8S-EDGE-01", "type": "cloud"}
+  ]
+}
